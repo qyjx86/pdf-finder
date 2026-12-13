@@ -2,9 +2,11 @@
 
 PDF Finder 是用于查找公开原文的 Codex Skill，支持书籍、论文、课程讲义、手册、标准、报告、图录和藏传佛教法本。可按主题、题名、引句、编号或书单检索，并核对版本、正文页码与获取方式。
 
+查藏汉对照时，会核对两种正文是否覆盖所求篇章，并标明可分开对读的版本和待核书目。详细判定见下方的法本检索规则。
+
 ## 安装和使用
 
-从 [v1.0.0](https://github.com/qyjx86/pdf-finder/releases/tag/v1.0.0) 下载并解压 `pdf-finder.zip`，把解压得到的 `pdf-finder` 目录放进 Codex 可发现的技能目录。本项目在 Windows 上使用用户级目录 `%USERPROFILE%\.agents\skills`。在新对话里显式调用。
+从 [最新发布](https://github.com/qyjx86/pdf-finder/releases/latest) 下载并解压 `pdf-finder.zip`，把解压得到的 `pdf-finder` 目录放进 Codex 可发现的技能目录。本项目在 Windows 上使用用户级目录 `%USERPROFILE%\.agents\skills`。在新对话里显式调用。
 
 > 用 $pdf-finder 找三份游戏音效设计的入门资料，中英文都可以。优先公开的完整 PDF，给原站链接，并注明每份资料适合从哪里读起。
 
