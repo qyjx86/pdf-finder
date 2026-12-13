@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>通用 PDF 检索 · Skill 设计方案</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f35;--muted:#506468;--teal:#00675b;--rust:#99381f;--paper:#faf9f4;--line:#ccd5cf;--soft:#e7f1ea}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 'Microsoft YaHei','PingFang SC',system-ui,sans-serif}
+main{width:min(1096px,91vw);margin:auto;padding:24px 0 44px}
+nav,.flex{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap}
+nav{font-size:14px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+nav b{margin-right:auto;letter-spacing:1px}
+nav a{text-decoration:none}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover,button:hover{color:var(--rust)}
+header{display:grid;grid-template-columns:1fr 218px;align-items:center;gap:20px;padding:32px 0}
+header p{max-width:775px;font-size:18px}
+header svg{width:100%;height:auto}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.34;text-wrap:balance}
+h1,h2{font-family:'Songti SC',SimSun,serif}
+h1{font-size:clamp(36px,4.8vw,60px);letter-spacing:.03em;margin:6px 0 10px}
+h2{font-size:28px}h3{font-size:18px;margin-bottom:8px}
+.tag,.index{font-weight:700;color:var(--rust);font-size:14px;letter-spacing:1.1px}
+.index{font:italic 20px Georgia;margin-right:12px}
+.small,small{color:var(--muted);font-size:14px;line-height:1.65}
+section{border-top:1px solid var(--ink);padding:26px 0 34px}
+section>p{margin:10px 0 16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.split>*{min-width:0}
+form{padding-top:4px}
+label{display:block;font-weight:600;font-size:15px}
+textarea,select,button{color:inherit;font:inherit;padding:8px 12px;background:white;border:1px solid #91a59e;border-radius:5px}
+textarea,select{display:block;width:100%;margin:5px 0 12px}
+textarea{resize:vertical;line-height:1.6}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #ba6446;outline-offset:2px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.examples{gap:6px 13px;font-size:14px}
+.examples button{font-size:14px;padding:0;background:none;border:none;text-decoration:underline;text-underline-offset:4px;color:var(--teal)}
+.examples button:hover{color:var(--rust)}
+.preview{display:flex;flex-direction:column;background:var(--soft);padding:21px 24px;border-top:3px solid var(--teal)}
+.preview textarea{background:transparent;padding:0;flex:0 0 auto;border:0;font-size:15px;line-height:1.78;margin:12px 0;min-height:160px}
+.primary{background:var(--teal);color:white;padding:8px 19px;border:none}
+.primary:hover{background:#06493f;color:white}
+#status{font-size:14px}
+.step{display:grid;grid-template-columns:160px 1fr;gap:18px;padding:13px 0;border-top:1px solid var(--line)}
+.step b,.em{color:var(--teal)}
+table{border-collapse:collapse;text-align:left;width:100%;margin-top:14px}
+td,th{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#e7ede7;font-size:14px}
+td:first-child{font-weight:bold;color:var(--teal);width:22%}td:nth-child(2){width:36%}
+td{font-size:15px}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px;margin-top:18px}
+article{border-top:1px solid var(--line);padding-top:12px}
+article h3{margin-top:6px}
+article p,li{font-size:15px}
+article .flex{font-size:14px;margin-top:8px;gap:8px 16px}
+code{overflow-wrap:anywhere;font:0.95em Consolas,monospace}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:bold;color:var(--teal);cursor:pointer}
+ul{padding-left:20px;margin:8px 0}
+li{padding:3px 0}
+footer{border-top:2px solid var(--ink);padding-top:14px}
+@media(max-width:760px){
+main{padding:16px 0}header{padding:22px 0}header svg{display:none}
+header,.split,.cases,.step{grid-template-columns:1fr;gap:12px}
+header p{font-size:16px}.step{gap:2px}
+nav{gap:6px 16px}nav b{width:100%}section{padding:22px 0}h2{font-size:25px}
+.preview{padding:15px}.preview textarea{min-height:220px}
+table,tbody,tr,td{display:block}thead{display:none}
+td,td:first-child,td:nth-child(2){width:100%;padding:1px 0;border:none}
+tr{border-top:1px solid var(--line);padding:9px 0}
+td:nth-child(2)::before{content:'先查　';color:var(--muted)}td:nth-child(3)::before{content:'核对　';color:var(--muted)}
+}
+@media(max-width:410px){.choices{grid-template-columns:1fr;gap:0}.preview textarea{min-height:252px}}
+@media print{
+body{font-size:10pt;background:white}main{width:100%;padding:0}nav a,svg,#try,footer{display:none}
+header{display:block;padding:14px 0}header p,article p,td,li{font-size:10pt}h1{font-size:30pt}h2{font-size:17pt}
+section{padding:12px 0}tr,.step,article,details{break-inside:avoid}h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body><main>
+<nav aria-label="页内导航"><b>PDF FINDER</b><a href="#try">试写指令</a><a href="#route">资料门类</a><a href="#test">实查案例</a><a href="#plan">实施与验收</a></nav>
+<header><div><div class="tag">SKILL 扩展方案　·　2026.12.14</div>
+<h1>通用 PDF 检索</h1>
+<p>知道书名，就找指定版本。只知道主题，也能按用途选资料。每条结果都要说清它为何匹配、实际读到了哪里，以及从哪里获取。</p></div>
+<svg viewBox="0 0 220 154" aria-hidden="true" fill="none" stroke="#145953" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M29 30 126 8l27 114-97 22z" fill="#f6e3cf"/><path d="M53 23 154 14l11 117-101 9z" fill="#d1e6d9"/><path d="M79 15h79l24 23v99H79z" fill="#fffffb"/><path d="M158 15v23h24M96 37h29M96 53h64M96 65h64M96 77h27M96 89h20M96 101h18"/>
+<path d="m171 111 33 30" stroke="#9b4229" stroke-width="10"/><circle cx="151" cy="92" r="30" fill="#fffbef" stroke="#9b4229" stroke-width="5"/><path d="m137 93 10 9 18-21" stroke-width="5"/>
+</svg></header>
+<section id="try">
+<h2><span class="index">01</span>想找什么资料？</h2>
+<p class="small">选一个例子或填入你的线索，复制指令到能联网的 Codex 对话中。此页只在本机生成文字，不会发送内容或执行搜索。</p>
+<div class="split">
+<form onsubmit="return false">
+<label for="q">线索与要求</label>
+<textarea id="q" rows="3" placeholder="可填主题、书名、编号、原句，书单可分行输入">我会一点 Python，想学音频处理和合成。请找两份有动手练习的英文入门资料。</textarea>
+<div class="choices">
+<label>检索方式<select id="mode">
+<option value="topic">按主题选资料</option><option value="known">找指定文献</option><option value="quote">从片段反查</option><option value="part">找章节与附件</option><option value="version">比较版本</option><option value="batch">逐条查清单</option>
+</select></label>
+<label>获取要求<select id="format"><option>优先公开 PDF</option><option>只要免费完整 PDF</option><option>可接受其他阅读格式</option></select></label></div>
+<div class="examples flex"><span class="small">代入示例</span>
+<button type="button">音频入门</button><button type="button">技术手册</button><button type="button">代码片段</button><button type="button">报告附表</button><button type="button">论文版本</button><button type="button">混合书单</button></div>
+</form>
+<div class="preview">
+<label for="prompt">可直接使用的指令</label>
+<textarea id="prompt" readonly rows="5"></textarea>
+<div class="flex"><button id="copy" class="primary">复制指令</button><span id="status" role="status"></span></div>
+</div></div>
+</section>
+<section id="route"><h2><span class="index">02</span>按资料门类选择来源</h2>
+<p>沿用 <code>$pdf-finder</code>。先按需求判断查什么，再决定去哪里查。音乐、历史、心理学等主题都可跨门类组合检索。</p>
+<table><thead><tr><th>资料</th><th>从哪里开始</th><th>如何排除相似结果</th></tr></thead><tbody>
+<tr><td>书籍与教材</td><td>出版社、作者、图书馆、开放书库</td><td>比对作者、译者、卷册、版次和对应格式的 ISBN，识别样章。</td></tr>
+<tr><td>讲义与习题</td><td>院系、教师主页、开放课程</td><td>核课程号、学期、课次，区分课件、作业、答案与整套教材。</td></tr>
+<tr><td>论文与学位文献</td><td>期刊、会议、学校机构库、预印本库</td><td>查 DOI、作者与发表记录，区分预印本、接受稿和发表版。</td></tr>
+<tr><td>说明书与技术文档</td><td>厂商下载页、历史版本、产品支持站</td><td>查型号后缀、语言、地区和版本，识别更新补充件。</td></tr>
+<tr><td>年报与白皮书</td><td>发布机构、交易所、统计部门</td><td>分清报告期与发布日期，核期次、主体、正文和摘要。</td></tr>
+<tr><td>标准、政策与表格</td><td>标准发布机构、公报、主管部门附件</td><td>保留编号年份，查辖区、生效与替代记录、附件序号。</td></tr>
+<tr><td>报刊与历史档案</td><td>期刊目录、数字馆藏、地方档案馆</td><td>查年卷期、档号、缺卷，区分扫描图号与印刷页。</td></tr>
+<tr><td>图录、乐谱等</td><td>馆方、策展人、创作者及收藏机构</td><td>查展次、编者、作品号或编制，标明总谱或分谱。</td></tr>
+</tbody></table>
+<p class="small">藏传佛教仪轨、祈请文按传承、译师和藏题查证，保留 BDRC 书影、藏文 OCR 与个人法本索引。研究这些文本的论文单列，普通 PDF 不自动写入法本库。</p>
+</section>
+<section id="flow"><h2><span class="index">03</span>怎么判断找对了</h2>
+<p>每个结果至少能回答三个问题。它符合要求吗？原件能读到哪里？我点哪个链接可以获取？</p>
+<div class="step"><b>先保留硬条件</b><div>“只要简体中文第三版”决定能否入选。“中文优先”允许列出外文备选。可用其他语言追查原题，但不能悄悄放宽交付条件。</div></div>
+<div class="step"><b>从网页追到原件</b><div>先搜原词与编号，再在发布方、作者或馆藏目录里反查。若 PDF 专搜漏掉动态附件，去掉文件格式限制。指定章节时沿母书目录查页。有引用时追查原出处。</div></div>
+<div class="step"><b>分别核对三件事</b><div>先查作者、编号和版本，再看目录、目标页及末章。最后标注实际入口，如已打开 PDF、仅试读、原站下载页、在线正文、书目或需登录。文件名和链接后缀都不能证明整本可读。</div></div>
+<div class="step"><b>把结果排给读者</b><div>同版多站合并，保留不同版次。单份给最吻合的一项。主题检索说明每份资料的用途和建议阅读顺序。书单保留序号与空缺，替代项另列。只在明确要求时下载并复查保存的文件。</div></div>
+<div class="step"><b>知道何时结束</b><div>找到满足要求的指定原件即可收束。广查时换词、换源后仍只有重复结果，就交代查过的范围和缺口。受限时给借阅、出版方或作者公开版本。公开网页无法保证覆盖全部馆藏。</div></div>
+</section>
+<section id="test"><h2><span class="index">04</span>四个真实例子</h2>
+<p class="small">以下链接来自本次公开网页查证。第一个场景也用候选 Skill 做了独立测试。每项只标明本次核对的范围。</p>
+<div class="cases">
+<article><span class="tag">按主题选资料</span><h3>会一点 Python，怎样开始做音频？</h3>
+<p>先用 Allen B. Downey 的《Think DSP》练习生成波形。再看 Juhan Nam 的《Digital Sound Synthesis》第 16 页，理解减法合成。第二份为课程幻灯片，Python 练习列在课程页。</p>
+<div class="flex"><a href="https://greenteapress.com/thinkdsp/thinkdsp.pdf">教材 PDF</a><a href="https://mac.kaist.ac.kr/~juhan/ctp431/Slides/05%20Digital%20Sound%20Synthesis.pdf#page=16">课件第 16 页</a><a href="https://mac.kaist.ac.kr/~juhan/ctp431/index.html">配套课程</a></div></article>
+<article><span class="tag">从一行代码反查</span><h3>220 到 880 Hz 的例子在哪一页？</h3>
+<p><code>thinkdsp.Chirp(start=220, end=880)</code> 出现在《Think DSP》1.1.6 版第 3.1 节。书内第 23 页对应 PDF 第 35 页。网页版标为 1.1.4，引用 PDF 时以实际文件为准。</p>
+<div class="flex"><a href="https://greenteapress.com/thinkdsp/thinkdsp.pdf#page=35">打开代码所在页</a><a href="https://greenteapress.com/thinkdsp/html/">对照网页版</a></div></article>
+<article><span class="tag">核对发表版本</span><h3>只要 Transformer 原论文的会议版</h3>
+<p>《Attention Is All You Need》在会议论文集的 PDF 共 11 页。首页列出 Vaswani 等作者，页脚有 NIPS 2017。用这些信息确认会议版，同题预印本另列。</p>
+<div class="flex"><a href="https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=1">论文集原文</a></div></article>
+<article><span class="tag">官方附件打不开</span><h3>第 55 次中国互联网络发展状况统计报告</h3>
+<p>本次工具未能读取新闻稿所链附件。沿机构域名另查，打开了同一期报告的 PDF，核到题名、机构和图 23。两份文件是否有修订差异仍待确认。</p>
+<div class="flex"><a href="https://www.cnnic.net.cn/n4/2025/0117/c208-11228.html">发布新闻稿</a><a href="https://www.cnnic.net.cn/NMediaFile/2025/0117/MAIN1737100758200NNZ5AVJ3C1.pdf">同站可读 PDF</a></div></article>
+</div></section>
+<section id="plan"><h2><span class="index">05</span>实施与验收</h2>
+<p>正式包沿用 <code>$pdf-finder</code> 调用名。通用检索使用对话的联网能力。<a href="https://github.com/qyjx86/pdf-finder/releases/tag/v1.0.0">获取 Skill 安装包</a></p>
+<details open><summary>Skill 的文件结构</summary>
+<ul><li><code>SKILL.md</code> 先判断用户要找哪类资料。普通书籍及佛学研究论文走通用流程，法本与文集书影走专门流程。混合清单逐项处理。</li>
+<li><code>references/general-pdf.md</code> 定义六种查法、八类来源与交付条件。<code>references/dharma.md</code> 保留原有法本规则，按需读取。</li>
+<li>在新对话用 <code>$pdf-finder</code> 可明确调用检索流程。自然语言请求由 Codex 按任务选择 Skill。</li></ul></details>
+<details><summary>可复用的验收问题</summary>
+<ul><li>“只找某译者第二版整本 PDF。”若只找到第三版和二版样章，明确写出第二版整本未核实。</li>
+<li>“这张封面属于哪本书？”遇到同名作品，给能区分作者、年份或卷次的证据。未读清的 OCR 字符保留疑问。</li>
+<li>“找五份教材。”若三条链接来自同一文件，只计一份。数量不足时给已查范围与缺额。</li>
+<li>“逐条查这份书单。”逐项保留重复、未找到和访问受限的记录，成功数可回查。混入法本时保留传承和译师。</li>
+<li>“找中文版完整手册。”拒绝用同系列其他型号、固件补充件或登录页冒充。用户未要求保存时不写入资料库。</li>
+<li>在新对话里分别试自然语言和显式调用，记录是否加载，以及是否命中正确文件。另测“总结这份本地 PDF”，确认不会多余地联网搜书。</li></ul></details>
+<details><summary>后续扩展的优先顺序</summary><p>先按实际失败样本补来源和检索规则。如果重复发生批量链接失效，再考虑加入格式与页数检查脚本。若有长期收藏需求，再设计独立的普通文献索引，保留原法本库的数据与检索方式。</p></details>
+</section>
+<footer class="small">通用 PDF 检索　·　可离线浏览　·　示例链接需联网打开</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const q=$('#q'),mode=$('#mode'),format=$('#format'),promptBox=$('#prompt'),copy=$('#copy'),statusBox=$('#status');
+const modes={
+topic:'按主题和我的基础挑选互补的资料。查看目录或相关章节，说明每份的用途和建议阅读顺序。',
+known:'核对文献身份和我指定的版本条件，优先给最吻合的原件。',
+quote:'从片段或所附图片追查原出处，核对上下文，注明章节、印刷页和 PDF 页。若只能核实转引，请明确标出。',
+part:'从母书、期刊或公告目录找到目标部分，注明所属版本、附件号或可核的页码。',
+version:'分开列出各版的依据和差异，合并同版重复入口。说明尚未核实的版本。',
+batch:'按输入顺序逐条查找，重复项注明对应编号，保留未查到或访问受限的项目，法本单独核对传承和译本。'
+};
+const formats=['优先给公开 PDF，缺少时列出可用的替代入口。','只把已核实的免费完整 PDF 计入结果。找不到时说明缺口。','也可给在线正文、EPUB 或借阅入口，标明实际格式和访问条件。'];
+const demos=[
+['topic',q.value],['known','尼康 Z 6II 简体中文参考手册，中国大陆版，要求完整手册。'],
+['quote','只记得代码 thinkdsp.Chirp(start=220, end=880)，请找到它在原书中的位置。'],
+['part','第 55 次中国互联网络发展状况统计报告，找搜索引擎用户规模及使用率那张图。'],
+['version','Attention Is All You Need 的 2017 年会议版和预印本有哪些区别？请给原文。'],
+['batch','1. Think DSP 第一版\n2. 第 55 次中国互联网络发展状况统计报告\n3. 第三世噶玛巴《了义大手印祈愿文》藏汉对照']
+];
+let generation=0;
+function render(){
+ generation++;
+ const input=q.value.trim();
+ copy.disabled=!input;
+ promptBox.value=input?['请用 $pdf-finder 联网检索。',input,modes[mode.value],formats[format.selectedIndex],'附原站链接、版本依据和实际核对范围，无需保存文件。'].join('\n'):'';
+ statusBox.textContent=input?'':'请先填写线索';
+ promptBox.style.height='auto';
+ promptBox.style.height=Math.min(370,promptBox.scrollHeight+6)+'px';
+}
+document.querySelectorAll('.examples button').forEach((btn,i)=>btn.addEventListener('click',()=>{
+ mode.value=demos[i][0];q.value=demos[i][1];format.selectedIndex=0;render();
+}));
+q.addEventListener('input',render);
+[mode,format].forEach(e=>e.addEventListener('change',render));
+copy.addEventListener('click',async()=>{
+ const now=generation;
+ try{await navigator.clipboard.writeText(promptBox.value);if(now===generation)statusBox.textContent='已复制，粘贴到 Codex 即可';}
+ catch{if(now===generation){promptBox.focus();promptBox.select();statusBox.textContent='已选中，请手动复制';}}
+});
+window.addEventListener('resize',render);
+render();
+</script></body></html>

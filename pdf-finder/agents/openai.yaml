@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDF Finder"
+  short_description: "按主题、题名、引句或书单找 PDF 和法本，核对原文、版本及可用入口"
+  default_prompt: "用 $pdf-finder 根据我的线索查找 PDF，核对版本和正文，给出可打开的链接并说明未核实的部分。"
