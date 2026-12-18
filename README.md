@@ -6,7 +6,7 @@ PDF Finder 是用于查找公开原文的 Codex Skill，支持书籍、论文、
 
 ## 安装和使用
 
-从 [最新发布](https://github.com/qyjx86/pdf-finder/releases/latest) 下载并解压 `pdf-finder.zip`，把解压得到的 `pdf-finder` 目录放进 Codex 可发现的技能目录。本项目在 Windows 上使用用户级目录 `%USERPROFILE%\.agents\skills`。在新对话里显式调用。
+从 [当前发布](https://github.com/qyjx86/pdf-finder/releases/latest) 下载并解压 `pdf-finder.zip`，把解压得到的 `pdf-finder` 目录放进 Codex 可发现的技能目录。本项目在 Windows 上使用用户级目录 `%USERPROFILE%\.agents\skills`。在新对话里显式调用。
 
 > 用 $pdf-finder 找三份游戏音效设计的入门资料，中英文都可以。优先公开的完整 PDF，给原站链接，并注明每份资料适合从哪里读起。
 
@@ -21,4 +21,4 @@ Exa 是可选插件。已连接时，Skill 会用它补搜主题、引句、冷�
 - [法本检索规则](pdf-finder/references/dharma.md)
 - [交互设计方案](docs/通用PDF检索设计方案.html) 可下载后在浏览器打开。
 
-现有本地旧版曾以 `$dharma-finder` 调用。本仓库的发布版使用 `$pdf-finder`，个人法本索引仍沿用原文件位置。
+通过本项目早期工作区安装的版本可用 `$dharma-finder` 调用。两个安装包共用原有的个人法本索引位置。
