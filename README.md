@@ -12,6 +12,8 @@ PDF Finder 是用于查找公开原文的 Codex Skill，支持书籍、论文、
 
 通用检索需要对话具备联网能力。法本分篇、书影和本地索引脚本使用 Python 3。生成或查阅本地 OCR 文字层需要 PyMuPDF，详见 [BDRC 单篇定位](pdf-finder/references/bdrc.md) 和 [个人法本索引](pdf-finder/references/library.md)。
 
+Exa 是可选插件。已连接时，Skill 会用它补搜主题、引句、冷门资料和跨语言版本，也接受“用 Exa 深搜”的明确指令。普通题名检索可在找到合适原件后结束。没有 Exa 的会话仍可使用内置搜索和专业库。见 [Exa 补搜规则](pdf-finder/references/exa.md)。
+
 ## 文件
 
 - [Skill 入口](pdf-finder/SKILL.md)
