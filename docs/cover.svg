@@ -1,33 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title">
-  <title id="title">PDF Finder</title>
-  <rect width="1200" height="300" fill="#f5f0e4"/>
-  <g transform="translate(56 84)">
-  <path fill="#fffcf2" stroke="#173849" stroke-linejoin="round" stroke-width="6" d="M17 10h50l24 24v75H17z"/>
-  <path d="M67 10v24h24M33 35h18M33 51h29M33 67h12M33 83h9" fill="none" stroke="#173849" stroke-width="5" stroke-linejoin="round"/>
-  <path d="m91 91 22 22" stroke="#173849" stroke-linecap="round" stroke-width="11"/>
-  <circle cx="76" cy="76" r="24" stroke="#e24a2e" stroke-width="9" fill="#fffcf2"/>
-  <path d="M64 76l8 8 16-17" fill="none" stroke="#e24a2e" stroke-width="6"/>
-  </g>
-  <text x="205" y="180" textLength="438" lengthAdjust="spacingAndGlyphs" font-family="Georgia, 'Times New Roman', serif" font-size="90" font-weight="bold" letter-spacing="-4" fill="#173849">PDF Finder</text>
-  <circle cx="962" cy="92" r="48" fill="#e24a2e"/>
-  <path d="M711 140 808 85l30 13 50-55 65 79 49-28 41 17 22-11 66 35-224 71Z" fill="#97b8ad"/>
-  <path d="m804 136 84-93-13 39 9-3-16 43 50 60zm84-93 65 79-33-22-5 11-15-38z" fill="#fffcf2"/>
-  <path d="m720 144 67-28 37 5 18-11 62 42 26-9 20 8 52-57 18 27 24-10 77 25-215 78Z" fill="#38675f"/>
-  <path d="M710 141 Q807 124 907 205 Q1030 122 1130 135l22 66Q1030 177 907 251Q795 179 688 207Z" fill="#fffcf2"/>
-  <g stroke="#173849" fill="none" stroke-width="1.8">
-    <path d="M710 141 Q807 124 907 205 Q1030 122 1130 135"/>
-    <path d="M708 147 Q805 129 907 209 Q1030 127 1132 141"/>
-    <path d="M706 153 Q803 134 907 213 Q1030 132 1134 147"/>
-    <path d="M704 159 Q801 139 907 217 Q1030 137 1136 153"/>
-    <path d="M702 165 Q799 144 907 221 Q1030 142 1138 159"/>
-    <path d="M700 171 Q797 149 907 225 Q1030 147 1140 165"/>
-    <path d="M698 177 Q795 154 907 229 Q1030 152 1142 171"/>
-    <path d="M696 183 Q793 159 907 233 Q1030 157 1144 177"/>
-    <path d="M694 189 Q791 164 907 237 Q1030 162 1146 183"/>
-    <path d="M692 195 Q789 169 907 241 Q1030 167 1148 189"/>
-    <path d="M690 201 Q787 174 907 245 Q1030 172 1150 195"/>
-    <path d="M688 207 Q785 179 907 249 Q1030 177 1152 201"/>
-  </g>
-  <path d="M686 215Q795 189 907 258Q1030 185 1154 209" fill="none" stroke="#173849" stroke-width="6"/>
-  <path d="m1017 160 22-8v84l-11-6-11 14Z" fill="#e24a2e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 400" width="1600" height="400" role="img" aria-label="PDF Finder">
+<title>PDF Finder</title>
+<rect width="100%" height="100%" fill="#F0F6FF"/><g transform="translate(1254 200) scale(0.822)" id="paper"><circle cx="0" cy="0" r="193" fill="#D9E6FF" stroke="none" stroke-width="0"/><g transform="translate(-12 -14) rotate(-10)"><path d="M-153 -153H47L146 -54V178H-153Z" fill="#FFFFFF" /><path d="M-153 22Q-78 -43 15 11T146 19V178H-153Z" fill="#C8BDF6" /><path d="M-153 92Q-70 158 24 79Q84 31 146 39V178H-153Z" fill="#9DCAFA" /><path d="M47 -153 146 -54H47Z" fill="#FFE494" /><circle cx="-28" cy="6" r="66" fill="#FFF9EA" stroke="none" stroke-width="0"/><circle cx="-35" cy="-13" r="32" fill="#FFE494" stroke="none" stroke-width="0"/><path d="M-91 17Q-52 -12 -10 13Q16 32 35 23A66 66 0 0 1 -91 17Z" fill="#C8BDF6" /><path d="M-77 47Q-46 60 -12 40Q15 24 32 31A66 66 0 0 1 -77 47Z" fill="#9DCAFA" /><path d="M17 51 86 120" fill="none" stroke="#243557" stroke-width="15" stroke-linecap="butt"/><circle cx="-28" cy="6" r="68" fill="none" stroke="#243557" stroke-width="14"/></g></g><g transform="translate(90 143) scale(1.14)" ><path d="M10 2H62L90 30V98H10Z M60 56A18.5 18.5 0 1 0 52 64L69 81 77 73Z" fill="#243557" fill-rule="evenodd"/><path d="M62 2 90 30H62Z" fill="#FFE494" /></g><g transform="translate(248 151) scale(0.96)" id="title-top" fill="#243557" fill-rule="evenodd" stroke="#243557" stroke-linejoin="round" stroke-width="3.6" aria-label="PDF Finder"><path transform="translate(0)" d="M0 100V0H36C58 0 70 11 70 30.5S58 61 36 61H6V100ZM6 5.5V55.5H36C54 55.5 64 47 64 30.5S54 5.5 36 5.5Z"/>
+<path transform="translate(88)" d="M0 0H30C62 0 80 17 80 50S62 100 30 100H0ZM6 5.5V94.5H30C58 94.5 74 80 74 50S58 5.5 30 5.5Z"/>
+<path transform="translate(190)" d="M0 100V0H63V5.5H6V46.5H56V52H6V100Z"/>
+<path transform="translate(303)" d="M0 100V0H63V5.5H6V46.5H56V52H6V100Z"/>
+<path transform="translate(383)" d="M0 30H5.7V100H0ZM-1 1H6.7V11H-1Z"/>
+<path transform="translate(412)" d="M0 100V30H5.6V44C10 34 20 28.4 32 28.4Q57 28.4 57 55V100H51.3V56Q51.3 33.4 31.5 33.4Q5.7 33.4 5.7 62V100Z"/>
+<path transform="translate(488)" d="M58 0H63.7V100H58.1V85Q50 101.6 31.5 101.6C12 101.6 0 87 0 65S12 28.4 31.5 28.4Q50 28.4 58 45ZM5.8 65C5.8 84 15.4 96.6 31.8 96.6S58.4 84 58.4 65S48.2 33.4 31.8 33.4S5.8 46 5.8 65Z"/>
+<path transform="translate(571)" d="M62 66H5.8C6 84 15.6 96.6 32.5 96.6Q52 96.6 56.1 79H61.8C58 94.4 47.7 101.6 32.5 101.6C12.9 101.6 0 87.3 0 65.5S13 28.4 32 28.4C52 28.4 63 44 62 66ZM6 61H56.2C55.6 44 46.5 33.4 32 33.4S7.5 44.1 6 61Z"/>
+<path transform="translate(650)" d="M0 100V30H5.5V46Q14 27 34 29V34.7Q5.7 34.7 5.7 66V100Z"/></g>
 </svg>

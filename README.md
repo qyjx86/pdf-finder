@@ -1,4 +1,7 @@
-![PDF Finder](docs/cover.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.svg">
+  <img alt="PDF Finder" src="docs/cover.svg" width="1600">
+</picture>
 
 **简体中文** · [English](README.en.md)　｜　[下载 PDF Finder 1.0.0](https://github.com/qyjx86/pdf-finder/releases/latest) · [检索示例](#三次实际检索) · [许可证](LICENSE)
 
@@ -57,6 +60,8 @@ Windows 本地验收使用 Python 3.14 和 [PyMuPDF 2.1](https://pypi.org/projec
 说“只查我的收藏”时，脚本只读取本地索引和文件。允许联网补查时，仅向搜索服务提供必要的公开线索，例如书名、作者或型号。
 
 明确要求收藏才写入索引。默认在主目录的 `Documents/Codex` 保存题名、来源、文件路径和核过的页码。普通文献用 `pdf-library.sqlite3`，法本用 `dharma-library.sqlite3`。新旧命令共用这些索引。备份后移除相应数据库即可清空记录，原 PDF 单独存放。
+
+收藏时优先用公开、稳定的发布页。索引会保留网址参数，避免收藏带临时令牌或签名的下载链接。提交公开问题时，请隐去私人书目、本机路径和访问凭据。
 
 ## 文档与验证
 

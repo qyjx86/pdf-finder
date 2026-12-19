@@ -1,4 +1,7 @@
-![PDF Finder](docs/cover.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.svg">
+  <img alt="PDF Finder" src="docs/cover.svg" width="1600">
+</picture>
 
 [简体中文](README.md) · **English**　｜　[Download PDF Finder 1.0.0](https://github.com/qyjx86/pdf-finder/releases/latest) · [Examples](#three-real-searches) · [License](LICENSE)
 
@@ -57,6 +60,8 @@ Local Windows tests used Python 3.14 and [PyMuPDF 2.1](https://pypi.org/project/
 Ask to “search only my collection” to restrict the scripts to local catalogs and files. If you allow a follow-up web search, the skill directs Codex to send only the necessary public details, such as title, author, or model number.
 
 PDF Finder adds a record only when you ask it to. Catalogs store titles, sources, local paths, and verified page ranges under `Documents/Codex` in your home directory. Both commands use `pdf-library.sqlite3` for general documents and `dharma-library.sqlite3` for Buddhist texts. To clear a catalog, back up and remove its database file. PDFs are stored separately.
+
+Use a stable, public landing page when saving a source. The catalog retains URL parameters, so avoid saving signed download links or links with temporary tokens. Remove private titles, local paths, and access credentials before posting an issue.
 
 ## Documentation and testing
 
