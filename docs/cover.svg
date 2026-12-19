@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title">
+  <title id="title">PDF Finder</title>
+  <rect width="1200" height="300" fill="#f5f0e4"/>
+  <g transform="translate(56 84)">
+  <path fill="#fffcf2" stroke="#173849" stroke-linejoin="round" stroke-width="6" d="M17 10h50l24 24v75H17z"/>
+  <path d="M67 10v24h24M33 35h18M33 51h29M33 67h12M33 83h9" fill="none" stroke="#173849" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m91 91 22 22" stroke="#173849" stroke-linecap="round" stroke-width="11"/>
+  <circle cx="76" cy="76" r="24" stroke="#e24a2e" stroke-width="9" fill="#fffcf2"/>
+  <path d="M64 76l8 8 16-17" fill="none" stroke="#e24a2e" stroke-width="6"/>
+  </g>
+  <text x="205" y="180" textLength="438" lengthAdjust="spacingAndGlyphs" font-family="Georgia, 'Times New Roman', serif" font-size="90" font-weight="bold" letter-spacing="-4" fill="#173849">PDF Finder</text>
+  <circle cx="962" cy="92" r="48" fill="#e24a2e"/>
+  <path d="M711 140 808 85l30 13 50-55 65 79 49-28 41 17 22-11 66 35-224 71Z" fill="#97b8ad"/>
+  <path d="m804 136 84-93-13 39 9-3-16 43 50 60zm84-93 65 79-33-22-5 11-15-38z" fill="#fffcf2"/>
+  <path d="m720 144 67-28 37 5 18-11 62 42 26-9 20 8 52-57 18 27 24-10 77 25-215 78Z" fill="#38675f"/>
+  <path d="M710 141 Q807 124 907 205 Q1030 122 1130 135l22 66Q1030 177 907 251Q795 179 688 207Z" fill="#fffcf2"/>
+  <g stroke="#173849" fill="none" stroke-width="1.8">
+    <path d="M710 141 Q807 124 907 205 Q1030 122 1130 135"/>
+    <path d="M708 147 Q805 129 907 209 Q1030 127 1132 141"/>
+    <path d="M706 153 Q803 134 907 213 Q1030 132 1134 147"/>
+    <path d="M704 159 Q801 139 907 217 Q1030 137 1136 153"/>
+    <path d="M702 165 Q799 144 907 221 Q1030 142 1138 159"/>
+    <path d="M700 171 Q797 149 907 225 Q1030 147 1140 165"/>
+    <path d="M698 177 Q795 154 907 229 Q1030 152 1142 171"/>
+    <path d="M696 183 Q793 159 907 233 Q1030 157 1144 177"/>
+    <path d="M694 189 Q791 164 907 237 Q1030 162 1146 183"/>
+    <path d="M692 195 Q789 169 907 241 Q1030 167 1148 189"/>
+    <path d="M690 201 Q787 174 907 245 Q1030 172 1150 195"/>
+    <path d="M688 207 Q785 179 907 249 Q1030 177 1152 201"/>
+  </g>
+  <path d="M686 215Q795 189 907 258Q1030 185 1154 209" fill="none" stroke="#173849" stroke-width="6"/>
+  <path d="m1017 160 22-8v84l-11-6-11 14Z" fill="#e24a2e"/>
+</svg>

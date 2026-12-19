@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="PDF Finder">
+  <rect width="128" height="128" rx="24" fill="#f5f0e4"/>
+  <path fill="#fffcf2" stroke="#173849" stroke-linejoin="round" stroke-width="6" d="M17 10h50l24 24v75H17z"/>
+  <path d="M67 10v24h24M33 35h18M33 51h29M33 67h12M33 83h9" fill="none" stroke="#173849" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m91 91 22 22" stroke="#173849" stroke-linecap="round" stroke-width="11"/>
+  <circle cx="76" cy="76" r="24" stroke="#e24a2e" stroke-width="9" fill="#fffcf2"/>
+  <path d="M64 76l8 8 16-17" fill="none" stroke="#e24a2e" stroke-width="6"/>
+</svg>
