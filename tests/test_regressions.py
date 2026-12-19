@@ -1,6 +1,8 @@
 import hashlib
 from contextlib import closing
 import json
+import posixpath
+import re
 from pathlib import Path
 import shutil
 import sqlite3
@@ -481,7 +483,22 @@ class PackagingTests(unittest.TestCase):
                 self.assertEqual(archive.read_bytes(), (second / archive.name).read_bytes())
                 with ZipFile(archive) as bundle:
                     names = bundle.namelist()
-                    self.assertIn(f"{name}/SKILL.md", names)
+                    skill = bundle.read(f"{name}/SKILL.md").decode()
+                    config = bundle.read(f"{name}/agents/openai.yaml").decode()
+                    self.assertIn(f"\nname: {name}\n", skill)
+                    self.assertEqual(set(re.findall(r"\$[\w-]+", config)), {"$" + name})
+                    for guide in (project / "pdf-finder/references").glob("*.md"):
+                        for prefix in ("references/", "references/en/"):
+                            self.assertIn(f"{prefix}{guide.name}", skill)
+                            self.assertIn(f"{name}/{prefix}{guide.name}", names)
+                    for member in names:
+                        if not member.endswith(".md"):
+                            continue
+                        for link in re.findall(r"\]\(([^)]+)\)", bundle.read(member).decode()):
+                            if link.startswith(("https://", "http://", "#")):
+                                continue
+                            path = posixpath.join(posixpath.dirname(member), link.split("#")[0])
+                            self.assertIn(posixpath.normpath(path), names, member)
                     self.assertIn(f"{name}/assets/tessdata/LICENSE", names)
                     for member in ("LICENSE", "NOTICE"):
                         self.assertEqual(bundle.read(f"{name}/{member}"), (project / member).read_bytes().replace(b"\r\n", b"\n"))

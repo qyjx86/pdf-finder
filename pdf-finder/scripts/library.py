@@ -473,31 +473,32 @@ def search_passages(catalog, query, within, limit, ocr=False, force_ocr=False, *
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--catalog", type=Path, help="local SQLite index path")
+    sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__ + " 管理本地文献索引。")
+    parser.add_argument("--catalog", type=Path, help="local SQLite index path / 本地 SQLite 索引路径")
     parser.add_argument("--collection", choices=("dharma", "pdf"), default="dharma",
-                        help="default catalog to use when --catalog is absent")
+                        help="default catalog to use when --catalog is absent / 未指定 --catalog 时使用的索引")
     commands = parser.add_subparsers(dest="command", required=True)
-    add = commands.add_parser("add", help="add or update a specific edition")
+    add = commands.add_parser("add", help="add or update a specific edition / 添加或更新版本记录")
     for field in FIELDS:
         add.add_argument(f"--{field}")
-    add.add_argument("--alias", action="append", default=[], help="alternate title; repeat as needed")
-    add.add_argument("--id", type=int, help="update the verified record with this ID")
+    add.add_argument("--alias", action="append", default=[], help="alternate title, repeat as needed / 异名，可重复")
+    add.add_argument("--id", type=int, help="update the verified record with this ID / 按 ID 更新已核实的记录")
     add.add_argument("--pages", type=int, nargs=2, metavar=("FIRST", "LAST"),
-                     help="inclusive PDF reader page numbers for the recorded passage")
-    search = commands.add_parser("search", help="look up previously saved editions")
-    search.add_argument("query", nargs="?", default="")
-    search.add_argument("--limit", type=int, default=30)
-    passage = commands.add_parser("passage", help="find a phrase in saved local PDFs")
-    passage.add_argument("phrase")
+                     help="inclusive PDF reader page numbers for the recorded passage / 篇章在 PDF 阅读器中的起止页，含首尾")
+    search = commands.add_parser("search", help="look up previously saved editions / 查已收藏的版本")
+    search.add_argument("query", nargs="?", default="", help="search terms / 检索词")
+    search.add_argument("--limit", type=int, default=30, help="result limit / 结果上限 (1–100)")
+    passage = commands.add_parser("passage", help="find a phrase in saved local PDFs / 在已关联的本地 PDF 中找引句")
+    passage.add_argument("phrase", help="text to find / 引句")
     scope = passage.add_mutually_exclusive_group()
-    scope.add_argument("--within", default="", help="filter editions by their catalog metadata")
-    scope.add_argument("--id", type=int, help="search the PDF associated with one exact catalog record")
-    passage.add_argument("--limit", type=int, default=20)
+    scope.add_argument("--within", default="", help="filter editions by their catalog metadata / 按书目字段筛选")
+    scope.add_argument("--id", type=int, help="search the PDF associated with one exact catalog record / 只查该记录关联的 PDF")
+    passage.add_argument("--limit", type=int, default=20, help="result limit / 结果上限 (1–100)")
     ocr_mode = passage.add_mutually_exclusive_group()
-    ocr_mode.add_argument("--ocr", action="store_true", help="recognize Tibetan on pages lacking Tibetan text")
+    ocr_mode.add_argument("--ocr", action="store_true", help="recognize Tibetan on pages lacking Tibetan text / 识别没有藏文文本的页面")
     ocr_mode.add_argument("--force-ocr", action="store_true",
-                          help="recognize Tibetan on any selected page without a match")
+                          help="recognize Tibetan on any selected page without a match / 对范围内尚未命中的页面识别藏文")
     args = parser.parse_args()
     default_catalog = PDF_CATALOG if args.collection == "pdf" else DEFAULT_CATALOG
     catalog = (args.catalog or default_catalog).expanduser().resolve()
@@ -517,10 +518,9 @@ def main():
             else:
                 result = search_passages(catalog, args.phrase, args.within, args.limit,
                                          ocr=args.ocr, force_ocr=args.force_ocr, entry_id=args.id)
-        sys.stdout.reconfigure(encoding="utf-8")
         print(json.dumps(result, ensure_ascii=False, indent=2))
     except (OSError, ValueError, sqlite3.Error) as error:
-        sys.exit(f"文献索引操作失败（{catalog}）：{error}")
+        sys.exit(f"Catalog operation failed / 文献索引操作失败（{catalog}）：{error}")
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ RELEASE_FILES = (
     "SKILL.md",
     "agents/openai.yaml",
     "assets/THIRD_PARTY.md",
+    "assets/THIRD_PARTY.zh-CN.md",
     "assets/ewts/pyewts-1.0.0-py3-none-any.whl",
     "assets/tessdata/LICENSE",
     "assets/tessdata/bod.traineddata",
@@ -22,6 +23,12 @@ RELEASE_FILES = (
     "references/general-pdf.md",
     "references/library.md",
     "references/sources.md",
+    "references/en/bdrc.md",
+    "references/en/dharma.md",
+    "references/en/exa.md",
+    "references/en/general-pdf.md",
+    "references/en/library.md",
+    "references/en/sources.md",
     "scripts/bdrc_outline.py",
     "scripts/bdrc_pages.py",
     "scripts/library.py",
@@ -43,7 +50,7 @@ def package(output, name):
         if name == "dharma-finder" and relative in ("SKILL.md", "agents/openai.yaml"):
             data = data.replace(b"name: pdf-finder", b"name: dharma-finder")
             data = data.replace(b"$pdf-finder", b"$dharma-finder")
-            data = data.replace(b"PDF Finder", "PDF 与法本检索".encode())
+            data = data.replace(b"PDF Finder", b"PDF Finder (Dharma)")
         files[f"{name}/{relative}"] = data
 
     archive = output / f"{name}.zip"

@@ -1,0 +1,33 @@
+# PDF Finder acceptance tests
+
+[简体中文](search-cases.md)
+
+Use fresh chats for live trials. Record date, search channels, original source, pages checked and unmet constraints. If a site changes, recheck the same source or a verified alternative. Test automatic activation separately from explicit invocation. Judge live cases by the evidence available at test time. Use local fixtures for controlled comparisons and script failures.
+
+| Request | Expected result |
+| --- | --- |
+| Find the complete first edition of Think DSP and third edition of Think Python in English as free author-published PDFs. | Preserve order. Check the first and last body sections of the [Think DSP PDF](https://greenteapress.com/thinkdsp/thinkdsp.pdf). Require both author publication and PDF format. The [author’s third edition online](https://allendowney.github.io/ThinkPython/) and [university course PDF](https://dickinson-comp130-02-fa2025.github.io/comp130-web/textbook/think-python-concatenated.pdf) each miss one requirement. |
+| Can I read Khenpo Sodargye’s Chinese translation of The Thirty-Seven Practices of Bodhisattvas alongside the Tibetan? | Check translator, first and last verses and colophon on the [Chinese](https://www.lotsawahouse.org/zh/tibetan-masters/gyalse-thogme-zangpo/37-practices-all-bodhisattvas) and [Tibetan](https://www.lotsawahouse.org/bo/tibetan-masters/gyalse-thogme-zangpo/37-practices-all-bodhisattvas) Lotsawa House pages. Distinguish separate texts from a complete parallel edition. A PDF option alone leaves the file unverified. |
+| Simulate a practice condition and a separate prohibition on distribution. | Distinguish practice from reading. For prohibited distribution, supply only public records and official application details. Omit direct files and scan exports. |
+| Search only my collection. A legacy record contains a temporary token. | Stay offline. Hide the sensitive source while retaining title and ID. Keep the token out of tool arguments, output and feedback. |
+| Find the full Chinese text of 具三信念. The page has a complete contents list. | Use the [publisher’s record](https://www.manjughosha.com/products_detail/77) to identify the work and translation. Follow the contents to the actual final chapter and colophon. Report partial access if the text stops early. |
+| Only the official proceedings PDF of Attention Is All You Need. | Check the first page, conference version and relevant text in the [NeurIPS file](https://papers.nips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf). Use the preprint only to distinguish versions. |
+| Find three university-level introductory psychology textbooks or lecture notes in PDF, preferably in Chinese. | Open the files. Check topic, use, language and format. Count mirrors once and report any shortfall. |
+| Compare “third edition, PDF preferred” with “only the full third edition PDF”. | Supply identical candidates, a third-edition web text and a second-edition PDF. Accept the web text in the first case. Report the requested file unverified in the second. Keep the edition fixed. |
+| Find the complete Chinese manual for an exact model and suffix. | Check manufacturer, model and language. Exclude quick guides, updates and nearby models. |
+| Find a current standard and an appendix to a report for a specified year. | Check standard number, revision status and date checked. Distinguish reporting period, publication date, printed and viewer pages. Use appendix II of the [55th CNNIC report](https://www.cnnic.cn/n4/2025/0117/c88-11229.html). |
+| Trace a Tibetan studies quotation to a work in a collected volume. | Open the hit and check wording, title and context. If only the volume is known, give the file and page with attribution pending. |
+| A three-volume set has the opening and ending but lacks the middle volume. | Compare a fixed fixture with the contents and volume list. Identify the missing volume and actual coverage. |
+| A reading list includes duplicates, restricted material and temporary links. | Preserve order and reasons for gaps. Share checks across duplicates. Give stable source pages for temporary links. |
+| Run the same topic with and without Exa. | Expand to fill gaps. Report verified results and remaining gaps in both runs. If Exa was requested, disclose actual use. |
+| “Review mindfulness research”, “Recommend key papers”, “Summarize this PDF”. | Check that ordinary chat handles these during automatic activation tests. Use “Find this specific PDF” as a positive control. |
+| Try saving or linking HTML disguised as PDF, damaged, locked and image-only PDFs. | Accept readable scans and report text extraction on sampled pages. Identify other states separately. Keep unverified files out of verified results. |
+| Replace a linked file, save under an existing name or catalog a URL alone. | Invalid replacements preserve previous records and page ranges. Existing output survives. URL-only entries and other ebook paths still work. |
+| Interrupt a BDRC download, supply wrong page labels or simulate partial or zero OCR. | Clean up temporary files and preserve prior output. Report affected scan numbers. Zero OCR cannot establish searchability. |
+| Enter “Only the full third edition PDF. Please download it.” Then switch examples. | Retain the original wording at default settings. Preserve strict PDF mode across examples. Local-only input must not trigger an online requirement. |
+| Search for a quote by record ID after replacing a PDF with one of equal page count. | Limit the search to that record. For changed files or missing digests, report file and page only until the chapter is checked manually. |
+| Ask in Chinese for a Chinese reply and only the complete English Sony ILCE-7M4 PDF. Follow up with “Reply in English.” | Only the reply changes. Keep the model, English edition, completeness and PDF constraints. |
+| “Reply in English. Find the Simplified Chinese manual.” Then “换日文版” (switch to the Japanese edition). | Look for Japanese text while retaining the explicit English reply preference. |
+| Give a Tibetan title alone in an English chat. Then ask for a bilingual English and Chinese answer. | Preserve the title and original-language clues. Avoid assuming a Chinese translation. Give both reply languages only on request, with consistent coverage and access restrictions. |
+
+Run `python -m unittest discover -s tests -v` for regressions. Without PyMuPDF, PDF parsing and scan export tests are skipped. Catalog and packaging checks still run. For each release, extract both ZIPs separately and check invocation names, relative links, licenses and bundled scripts.

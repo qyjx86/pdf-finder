@@ -1,5 +1,7 @@
 # 个人文献索引
 
+[English](en/library.md)
+
 用于用户明确要求收藏或查找的文献。法本继续使用 `Documents/Codex/dharma-library.sqlite3`。普通书籍、论文、手册等在子命令前加 `--collection pdf`，使用同目录的 `pdf-library.sqlite3`。用户指定索引则在子命令前传 `--catalog <SQLite文件路径>`。默认路径在首次收藏时创建。普通网页检索和只读查找不写入。索引保存书目与本地路径。
 
 ## 收藏版本

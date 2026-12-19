@@ -209,18 +209,19 @@ def export_pdf(destination, pages, manifest_url, part, ocr=False, *, duplicate_i
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("part", type=bdrc_id, help="verified BDRC part instance ID")
+    sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__ + " 查找 BDRC 书影，可导出已核实的公开扫描页。")
+    parser.add_argument("part", type=bdrc_id, help="verified BDRC part instance ID / 已核实的分篇号")
     location = parser.add_mutually_exclusive_group(required=True)
-    location.add_argument("--image-group", type=bdrc_id, help="verified I-number of the volume")
-    location.add_argument("--version", type=bdrc_id, help="parent edition instance ID")
-    parser.add_argument("--scan", type=bdrc_id, help="scan instance ID belonging to the edition")
-    parser.add_argument("--volume", type=int, help="volume number in the edition")
-    parser.add_argument("--expect", metavar="FIRST-LAST", help="expected inclusive scan numbers")
-    parser.add_argument("--collection-file", type=Path, help="reuse an official collection JSON")
-    parser.add_argument("--manifest-file", type=Path, help="reuse an official part manifest JSON")
-    parser.add_argument("--pdf", type=Path, help="save verified public scans as a new image PDF")
-    parser.add_argument("--ocr", action="store_true", help="add a local Tibetan search layer to --pdf")
+    location.add_argument("--image-group", type=bdrc_id, help="verified I-number of the volume / 已核实的卷图组 I 号")
+    location.add_argument("--version", type=bdrc_id, help="parent edition instance ID / 所属版本号")
+    parser.add_argument("--scan", type=bdrc_id, help="scan instance ID belonging to the edition / 该版本的扫描本编号")
+    parser.add_argument("--volume", type=int, help="volume number in the edition / 卷号")
+    parser.add_argument("--expect", metavar="FIRST-LAST", help="expected inclusive scan numbers / 预期书影起止图号，含首尾")
+    parser.add_argument("--collection-file", type=Path, help="reuse an official collection JSON / 复用官方集合 JSON")
+    parser.add_argument("--manifest-file", type=Path, help="reuse an official part manifest JSON / 复用官方分篇清单 JSON")
+    parser.add_argument("--pdf", type=Path, help="save verified public scans as a new image PDF / 另存为新的书影 PDF")
+    parser.add_argument("--ocr", action="store_true", help="add a local Tibetan search layer to --pdf / 为输出的 PDF 添加本地藏文检索层")
     args = parser.parse_args()
     if args.version and (args.volume is None or args.volume <= 0):
         parser.error("--version requires a positive --volume")
@@ -277,7 +278,7 @@ def main():
                 }
         print(json.dumps(result, ensure_ascii=True, indent=2))
     except (OSError, RuntimeError, ValueError, KeyError, TypeError, AttributeError) as error:
-        sys.exit(f"BDRC lookup failed: {error}")
+        sys.exit(f"BDRC lookup failed / BDRC 书影查询失败：{error}")
 
 
 if __name__ == "__main__":

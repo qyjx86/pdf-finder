@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF Finder · Offline prompt builder</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152f35;--muted:#506468;--teal:#00675b;--rust:#99381f;--paper:#faf9f4;--line:#ccd5cf;--soft:#e7f1ea}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 system-ui,sans-serif}
+main{width:min(1096px,91vw);margin:auto;padding:24px 0 44px}
+nav,.flex{display:flex;gap:12px 22px;align-items:center;flex-wrap:wrap}
+nav{font-size:14px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+nav b{margin-right:auto;letter-spacing:1px}
+nav a{text-decoration:none}
+a{color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover,button:hover{color:var(--rust)}
+header{display:grid;grid-template-columns:1fr 218px;align-items:center;gap:20px;padding:32px 0}
+header p{max-width:775px;font-size:18px}
+header svg{width:100%;height:auto}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.34;text-wrap:balance}
+h1,h2{font-family:'Songti SC',SimSun,serif}
+h1{font-size:clamp(36px,4.8vw,60px);letter-spacing:.03em;margin:6px 0 10px}
+h2{font-size:28px}h3{font-size:18px;margin-bottom:8px}
+.tag,.index{font-weight:700;color:var(--rust);font-size:14px;letter-spacing:1.1px}
+.index{font:italic 20px Georgia;margin-right:12px}
+.small,small{color:var(--muted);font-size:14px;line-height:1.65}
+section{border-top:1px solid var(--ink);padding:26px 0 34px}
+section>p{margin:10px 0 16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.split>*{min-width:0}
+form{padding-top:4px}
+label{display:block;font-weight:600;font-size:15px}
+textarea,select,button{color:inherit;font:inherit;padding:8px 12px;background:white;border:1px solid #91a59e;border-radius:5px}
+textarea,select{display:block;width:100%;margin:5px 0 12px}
+textarea{resize:vertical;line-height:1.6}
+button{cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #ba6446;outline-offset:2px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.examples{gap:6px 13px;font-size:14px}
+.examples button{font-size:14px;padding:0;background:none;border:none;text-decoration:underline;text-underline-offset:4px;color:var(--teal)}
+.examples button:hover{color:var(--rust)}
+.preview{display:flex;flex-direction:column;background:var(--soft);padding:21px 24px;border-top:3px solid var(--teal)}
+.preview textarea{background:transparent;padding:0;flex:0 0 auto;border:0;font-size:15px;line-height:1.78;margin:12px 0;min-height:160px}
+.primary{background:var(--teal);color:white;padding:8px 19px;border:none}
+.primary:hover{background:#06493f;color:white}
+#status{font-size:14px}
+.step{display:grid;grid-template-columns:160px 1fr;gap:18px;padding:13px 0;border-top:1px solid var(--line)}
+.step b,.em{color:var(--teal)}
+table{border-collapse:collapse;text-align:left;width:100%;margin-top:14px}
+td,th{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#e7ede7;font-size:14px}
+td:first-child{font-weight:bold;color:var(--teal);width:22%}td:nth-child(2){width:36%}
+td{font-size:15px}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:22px 30px;margin-top:18px}
+article{border-top:1px solid var(--line);padding-top:12px}
+article h3{margin-top:6px}
+article p,li{font-size:15px}
+article .flex{font-size:14px;margin-top:8px;gap:8px 16px}
+code{overflow-wrap:anywhere;font:0.95em Consolas,monospace}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:bold;color:var(--teal);cursor:pointer}
+ul{padding-left:20px;margin:8px 0}
+li{padding:3px 0}
+footer{border-top:2px solid var(--ink);padding-top:14px}
+@media(max-width:760px){
+main{padding:16px 0}header{padding:22px 0}header svg{display:none}
+header,.split,.cases,.step{grid-template-columns:1fr;gap:12px}
+header p{font-size:16px}.step{gap:2px}
+nav{gap:6px 16px}nav b{width:100%}section{padding:22px 0}h2{font-size:25px}
+.preview{padding:15px}.preview textarea{min-height:220px}
+table,tbody,tr,td{display:block}thead{display:none}
+td,td:first-child,td:nth-child(2){width:100%;padding:1px 0;border:none}
+tr{border-top:1px solid var(--line);padding:9px 0}
+td:nth-child(2)::before{content:'Start with　';color:var(--muted)}td:nth-child(3)::before{content:'Check　';color:var(--muted)}
+}
+@media(max-width:410px){.choices{grid-template-columns:1fr;gap:0}.preview textarea{min-height:252px}}
+@media print{
+body{font-size:10pt;background:white}main{width:100%;padding:0}nav a,svg,#try,footer{display:none}
+header{display:block;padding:14px 0}header p,article p,td,li{font-size:10pt}h1{font-size:30pt}h2{font-size:17pt}
+section{padding:12px 0}tr,.step,article,details{break-inside:avoid}h2,h3{break-after:avoid}
+}
+</style>
+</head>
+<body><main>
+<nav aria-label="Page navigation"><b>PDF FINDER</b><a href="#try">Build a prompt</a><a href="#route">Sources</a><a href="#test">Examples</a><a href="#plan">Testing</a></nav>
+<header><div><div class="tag">PDF FINDER　·　OFFLINE TOOL</div>
+<h1>Find a PDF</h1>
+<p>Start with a title to track down an edition, or describe a topic and what you want to learn. Each result should tell you why it fits, which pages were checked and how to get it.</p></div>
+<svg viewBox="0 0 220 154" aria-hidden="true" fill="none" stroke="#145953" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M29 30 126 8l27 114-97 22z" fill="#f6e3cf"/><path d="M53 23 154 14l11 117-101 9z" fill="#d1e6d9"/><path d="M79 15h79l24 23v99H79z" fill="#fffffb"/><path d="M158 15v23h24M96 37h29M96 53h64M96 65h64M96 77h27M96 89h20M96 101h18"/>
+<path d="m171 111 33 30" stroke="#9b4229" stroke-width="10"/><circle cx="151" cy="92" r="30" fill="#fffbef" stroke="#9b4229" stroke-width="5"/><path d="m137 93 10 9 18-21" stroke-width="5"/>
+</svg></header>
+<section id="try">
+<h2><span class="index">01</span>What are you looking for?</h2>
+<p class="small">Enter your clues and copy the prompt into Codex. The defaults preserve your wording. This page builds the prompt on your device.</p>
+<div class="split">
+<form onsubmit="return false">
+<label for="q">Clues and requirements</label>
+<textarea id="q" rows="3" placeholder="A topic, title, ID, quote or one item per line">I know a little Python and want to learn audio processing and synthesis. Find two beginner resources in English with hands-on exercises.</textarea>
+<div class="choices">
+<label>Search by<select id="mode">
+<option value="">Use my wording</option><option value="topic">Topic</option><option value="known">Specific document</option><option value="quote">Quote or image</option><option value="part">Chapter or attachment</option><option value="version">Compare editions</option><option value="batch">Reading list</option>
+</select></label>
+<label>Access<select id="format"><option value="">Use my wording</option><option value="prefer">Prefer public PDFs</option><option value="strict">Free, complete PDFs only</option><option value="other">Other formats welcome</option></select></label></div>
+<div class="examples flex"><span class="small">Try an example</span>
+<button type="button">Audio basics</button><button type="button">Manual</button><button type="button">Code snippet</button><button type="button">Report figure</button><button type="button">Paper versions</button><button type="button">Mixed list</button></div>
+</form>
+<div class="preview">
+<label for="prompt">Your prompt</label>
+<textarea id="prompt" readonly rows="5"></textarea>
+<div class="flex"><button id="copy" class="primary">Copy prompt</button><span id="status" role="status"></span></div>
+</div></div>
+</section>
+<section id="route"><h2><span class="index">02</span>Where to look</h2>
+<p>Use <code>$pdf-finder</code> for all of these searches. Choose sources based on the document you need. A topic like music, history or psychology may call for several types of material.</p>
+<table><thead><tr><th>Material</th><th>Where to start</th><th>How to check a match</th></tr></thead><tbody>
+<tr><td>Books and textbooks</td><td>Publishers, authors, libraries, open collections</td><td>Check author, translator, volume, edition and ISBN for that format. Look out for sample chapters.</td></tr>
+<tr><td>Notes and exercises</td><td>Departments, instructors, open courses</td><td>Check course number, term and lecture. Distinguish slides, assignments, solutions and complete textbooks.</td></tr>
+<tr><td>Papers</td><td>Journals, conferences, institutional repositories, preprint servers</td><td>Check title, DOI and publication record. Distinguish preprints, accepted manuscripts and published versions.</td></tr>
+<tr><td>Manuals and technical documents</td><td>Manufacturer downloads, archives, support sites</td><td>Check the model suffix, language, region and revision. Identify supplements.</td></tr>
+<tr><td>Annual reports and white papers</td><td>Issuers, exchanges, statistics offices</td><td>Check the reporting period, publication date, issue and organization. Distinguish summaries from full reports.</td></tr>
+<tr><td>Standards, policies and forms</td><td>Standards bodies, gazettes, official attachments</td><td>Keep the year in the identifier. Check jurisdiction, effective dates, replacements and attachment numbers.</td></tr>
+<tr><td>Periodicals and archives</td><td>Journal indexes, digital collections, regional archives</td><td>Check year, volume, issue, archive ID and gaps. Distinguish scan numbers from printed pages.</td></tr>
+<tr><td>Catalogs and scores</td><td>Museums, curators, creators and collecting institutions</td><td>Check exhibition, editor, opus number or instrumentation. Identify full scores and individual parts.</td></tr>
+</tbody></table>
+<p class="small">For Tibetan Buddhist liturgies and prayers, check lineage, translator and Tibetan title. BDRC scans, Tibetan OCR and your local catalog can help. For a paper, give a title or DOI and specify the published version if needed.</p>
+</section>
+<section id="flow"><h2><span class="index">03</span>How to check a result</h2>
+<p>Does it meet your requirements? How much of the original was readable? Which link gets you there?</p>
+<div class="step"><b>Keep the requirements</b><div>“Only the third edition in Simplified Chinese” rules out other languages. “Chinese preferred” allows alternatives. Searching under a foreign title leaves your requirements intact.</div></div>
+<div class="step"><b>Trace the original</b><div>Search exact terms and identifiers, then check publisher, author and library records. Drop file filters to find dynamic attachments. Locate a chapter through the parent volume or trace a quote to its source.</div></div>
+<div class="step"><b>Check three things</b><div>Confirm identity and edition, inspect the contents and relevant pages through the final chapter, then describe access. Examples include a verified PDF, preview, download page, online text, catalog or login. A filename alone cannot establish coverage.</div></div>
+<div class="step"><b>Present the results</b><div>Group mirrors of one edition. For a single request, lead with the best match. For a topic, explain the reading order. For a list, keep numbering and gaps. Separate alternatives. Download only on request and check the saved file.</div></div>
+<div class="step"><b>Know when to stop</b><div>Stop when the requested original is verified. For broader searches, report sources and gaps when new terms and sites yield duplicates. If access is limited, try loans or public author and publisher copies. Online searches cannot cover every collection.</div></div>
+</section>
+<section id="test"><h2><span class="index">04</span>Four real searches</h2>
+<p class="small">These examples reflect the pages checked during the original searches. The first case also served as an independent skill trial.</p>
+<div class="cases">
+<article><span class="tag">Topic</span><h3>I know some Python. Where do I start with audio?</h3>
+<p>Generate waveforms with Allen B. Downey’s Think DSP. Then turn to page 16 of Juhan Nam’s Digital Sound Synthesis slides for subtractive synthesis. The course page lists Python exercises.</p>
+<div class="flex"><a href="https://greenteapress.com/thinkdsp/thinkdsp.pdf">Textbook PDF</a><a href="https://mac.kaist.ac.kr/~juhan/ctp431/Slides/05%20Digital%20Sound%20Synthesis.pdf#page=16">Slide 16</a><a href="https://mac.kaist.ac.kr/~juhan/ctp431/index.html">Course page</a></div></article>
+<article><span class="tag">Code snippet</span><h3>Where is the 220 to 880 Hz example?</h3>
+<p><code>thinkdsp.Chirp(start=220, end=880)</code> appears in section 3.1 of Think DSP version 1.1.6. Printed page 23 is PDF page 35. The web edition says 1.1.4. Cite the file you used.</p>
+<div class="flex"><a href="https://greenteapress.com/thinkdsp/thinkdsp.pdf#page=35">Go to the code</a><a href="https://greenteapress.com/thinkdsp/html/">Compare web edition</a></div></article>
+<article><span class="tag">Publication version</span><h3>Find the conference version of the Transformer paper</h3>
+<p>The proceedings PDF of Attention Is All You Need has 11 pages. The first page lists Vaswani and coauthors and carries a NIPS 2017 footer. These details distinguish the proceedings version from the preprint.</p>
+<div class="flex"><a href="https://proceedings.neurips.cc/paper_files/paper/2017/file/3f5ee243547dee91fbd053c1c4a845aa-Paper.pdf#page=1">Proceedings PDF</a></div></article>
+<article><span class="tag">Broken attachment</span><h3>The 55th Statistical Report on China’s Internet Development</h3>
+<p>The press release attachment was inaccessible during the search. A second PDF on the same site matched the title, organization and figure 23. Any revision differences remain unverified.</p>
+<div class="flex"><a href="https://www.cnnic.net.cn/n4/2025/0117/c208-11228.html">Press release</a><a href="https://www.cnnic.net.cn/NMediaFile/2025/0117/MAIN1737100758200NNZ5AVJ3C1.pdf">PDF on the same site</a></div></article>
+</div></section>
+<section id="plan"><h2><span class="index">05</span>Using and testing the skill</h2>
+<p>In a chat with web access, use <code>$pdf-finder</code> to find the document. If a search leaves gaps, a connected Exa tool can help. Verify the original. Without Exa, use built-in search and specialist collections. <a href="https://github.com/qyjx86/pdf-finder/releases/latest">Get PDF Finder</a></p>
+<details open><summary>How the skill works</summary>
+<ul><li><code>SKILL.md</code> identifies the document and requirements, then checks each item by type. Use ordinary chat for literature reviews and recommendations.</li>
+<li><code>references/en/general-pdf.md</code> covers six search methods, eight source categories and acceptance criteria. <code>references/en/dharma.md</code> covers Tibetan Buddhist texts when needed.</li>
+<li>Start a new chat with <code>$pdf-finder</code> to invoke the skill explicitly. For natural language requests, Codex selects skills based on the task.</li></ul></details>
+<details><summary>Test requests</summary>
+<ul><li>“Only a complete PDF of this translator’s second edition.” If you find the third edition and a second-edition sample, report the full second edition as unverified.</li>
+<li>“Which book has this cover?” Distinguish similar titles by author, year or volume. Mark uncertain OCR characters.</li>
+<li>“Find five textbooks.” Count three links to one file once. Report any shortfall and sources checked.</li>
+<li>“Check every item in this list.” Retain duplicates, misses and access restrictions. Preserve lineage and translator for Buddhist texts.</li>
+<li>“Find the complete Chinese manual.” Exclude related models, firmware supplements and login pages. Save only on request.</li>
+<li>Test natural requests and explicit calls in fresh chats. Record activation and file accuracy. “Summarize this local PDF” should avoid unnecessary web searches.</li></ul></details>
+<details><summary>Saving and searching a collection</summary><p>Use the general catalog for ordinary documents and the existing Dharma catalog for Buddhist texts. Link local PDFs to search for quotes. Record verified start and end PDF pages for each work in a collection.</p></details>
+</section>
+<footer class="small">PDF Finder　·　Works offline　·　Example links require internet access</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const q=$('#q'),mode=$('#mode'),format=$('#format'),promptBox=$('#prompt'),copy=$('#copy'),statusBox=$('#status');
+const modes={
+topic:'Choose complementary materials for my topic and experience. Check the contents or relevant chapters. Explain how to use each item and in what order.',
+known:'Verify the document and edition requirements. Lead with the closest matching original.',
+quote:'Trace the passage or image to its source. Check context and identify chapter, printed page and PDF page. Flag secondary quotations.',
+part:'Find the target in the book, journal or announcement. Give the edition and attachment number or verified page numbers.',
+version:'Give evidence and differences for each edition. Group duplicate links and identify unverified editions.',
+batch:'Follow my numbering. Mark duplicates by number and keep missing or restricted items. Check the lineage and translator of each Dharma text.'
+};
+const formats={
+ prefer:'Prefer a public PDF. If unavailable and allowed by my request, offer online text or scans of the same edition.',
+ strict:'Count only verified, free, complete PDFs that meet all my requirements.',
+ other:'If my request allows it, include web text, EPUB or loan options. State the format and access conditions.'
+};
+const demos=[
+['topic',q.value],['known','Find the full Nikon Z 6II reference manual in Simplified Chinese for mainland China.'],
+['quote','I remember only thinkdsp.Chirp(start=220, end=880). Find its location in the original book.'],
+['part','Find the chart on search engine users and usage rates in the 55th Statistical Report on China’s Internet Development.'],
+['version','Compare the 2017 proceedings version of Attention Is All You Need with the preprint. Link to both.'],
+['batch','1. Think DSP, first edition\n2. The 55th Statistical Report on China’s Internet Development\n3. The Third Karmapa’s Mahāmudrā Aspiration Prayer in Tibetan and Chinese']
+];
+let generation=0;
+function render(){
+ generation++;
+ const input=q.value.trim();
+ copy.disabled=!input;
+ const options=[modes[mode.value],formats[format.value]].filter(Boolean);
+ const notes=options.length?['My wording above takes priority over the options below.',...options]:[];
+ promptBox.value=input?['Use $pdf-finder.',input,...notes].join('\n'):'';
+ statusBox.textContent=input?'':'Enter a clue first';
+ promptBox.style.height='auto';
+ promptBox.style.height=Math.min(370,promptBox.scrollHeight+6)+'px';
+}
+document.querySelectorAll('.examples button').forEach((btn,i)=>btn.addEventListener('click',()=>{
+ mode.value=demos[i][0];q.value=demos[i][1];render();
+}));
+q.addEventListener('input',render);
+[mode,format].forEach(e=>e.addEventListener('change',render));
+copy.addEventListener('click',async()=>{
+ const now=generation;
+ try{await navigator.clipboard.writeText(promptBox.value);if(now===generation)statusBox.textContent='Copied. Paste into Codex.';}
+ catch{if(now===generation){promptBox.focus();promptBox.select();statusBox.textContent='Text selected. Copy it manually.';}}
+});
+window.addEventListener('resize',render);
+render();
+</script></body></html>

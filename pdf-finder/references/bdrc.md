@@ -1,7 +1,9 @@
 # BDRC 单篇和书影
 
+[English](en/bdrc.md)
+
 1. 同时查藏文、Wylie、作者和合集。BUDA 的作品、印本版本、分篇和图像资源各有编号。先核对作品与具体印本，再找卷次和单篇目录。保留来源记录里显示的作者及卷页信息。
-2. 在网页目录不能读取但公开元数据可用时，从 `https://purl.bdrc.io/resource/<记录号>.ttl` 查版本记录。如果版本的 `hasOutline` 指向某个 O 号，可用 `https://purl.bdrc.io/graph/<O号>.ttl` 查看分篇目录。用藏题、跋文或原书卷页选定分篇。分篇的 `contentLocationStatement` 可能列印刷页，`contentLocation` 记录关联的扫描集、卷和扫描图号。多卷文本的起止卷须分别核对。
+2. 在网页目录不能读取但公开元数据可用时，从 `https://purl.bdrc.io/resource/<record>.ttl` 查版本记录。如果版本的 `hasOutline` 指向某个 O 号，可用 `https://purl.bdrc.io/graph/<O-number>.ttl` 查看分篇目录。用藏题、跋文或原书卷页选定分篇。分篇的 `contentLocationStatement` 可能列印刷页，`contentLocation` 记录关联的扫描集、卷和扫描图号。多卷文本的起止卷须分别核对。
 3. 优先使用 BUDA 阅览器提供的 IIIF 入口。如果已掌握单篇号与卷图像组号，可用下面的脚本取分篇的画布与图像入口。也可用版本号和卷号从对应的官方 IIIF 文集清单选择卷，脚本会按卷标签核对。“第 N 卷”与“数组第 N 项”可能不同。多个扫描集时传入具体扫描集号。已知记录中的扫描起止图号时用 `--expect` 确认分篇范围。
 4. 打开首末页验证题名、跋文、页边数字。返回分篇、印刷页和书影入口。图像许可、登录要求、缺页与不连续号码以原站为准。默认调用只解析清单，图片能否公开打开需要另行验证。
 

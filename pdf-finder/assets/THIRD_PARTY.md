@@ -1,5 +1,7 @@
 # Third-party assets
 
+[简体中文](THIRD_PARTY.zh-CN.md)
+
 | File | Upstream | License | Bundled SHA-256 |
 | --- | --- | --- | --- |
 | `ewts/pyewts-1.0.0-py3-none-any.whl` | [pyewts 1.0.0 on PyPI](https://pypi.org/project/pyewts/1.0.0/) | The unchanged wheel includes Apache 2.0 in its distribution metadata and LICENSE, along with source notices. | `73b52e4469dbb47bcbabe422bb2dbec88f657bb44a0017b9ba3166bb50c076e5` |

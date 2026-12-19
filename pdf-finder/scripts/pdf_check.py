@@ -54,15 +54,15 @@ def inspect_pdf(path, pages=None):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("file", type=Path)
-    parser.add_argument("--page", type=int, action="append", help="PDF reader page to sample, starting at 1")
+    sys.stdout.reconfigure(encoding="utf-8")
+    parser = argparse.ArgumentParser(description=__doc__ + " 只读检查本地 PDF。")
+    parser.add_argument("file", type=Path, help="local PDF / 本地 PDF")
+    parser.add_argument("--page", type=int, action="append", help="PDF reader page to sample, starting at 1 / 要抽查的阅读器页码，从 1 开始")
     args = parser.parse_args()
     try:
         result = inspect_pdf(args.file, args.page)
     except PDFCheckError as error:
         result = {"status": error.status, "message": str(error)}
-    sys.stdout.reconfigure(encoding="utf-8")
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["status"] == "readable_pdf" else 1
 

@@ -3,9 +3,9 @@
   <img alt="PDF Finder" src="docs/cover.svg" width="1600">
 </picture>
 
-[简体中文](README.md) · **English**　｜　[Download PDF Finder 1.0.0](https://github.com/qyjx86/pdf-finder/releases/latest) · [Examples](#three-real-searches) · [License](LICENSE)
+[Bilingual home](README.md) · [简体中文](README.zh-CN.md)　｜　[Download PDF Finder 1.1.0](https://github.com/qyjx86/pdf-finder/releases/tag/v1.1.0) · [Examples](#three-real-searches) · [License](LICENSE)
 
-# PDF Finder
+# PDF Finder user guide
 
 Find PDFs, ebooks, and Tibetan Buddhist texts in Codex. **PDF Finder follows search results to the original document, checks the edition you asked for, and tells you which pages it could verify.**
 
@@ -24,6 +24,14 @@ Use $pdf-finder to find the first English edition of Think DSP published by Alle
 ```
 
 **How strict is the file requirement?** Ask for “the third edition, PDF preferred” to allow an online copy of that edition. Ask for “only the complete third edition as a PDF” to exclude web editions from the results.
+
+## Response language and document language
+
+PDF Finder replies in the language of your conversation unless you specify another. A language requirement for the document applies to the document alone. Original titles, author and translator credits, and identifiers stay visible alongside any translated names.
+
+> Reply in English. Find only the complete Simplified Chinese PDF manual for the Sony ILCE-7M4. Link to the manufacturer.
+
+Follow up with “Now the Japanese edition” to keep the same model, completeness and PDF requirements. “Answer in Chinese” changes only the reply language. If you enter just a title or DOI, the skill uses the conversation for context.
 
 ## Three real searches
 
@@ -51,8 +59,8 @@ Lotsawa House provides separate pages for the [Chinese translation](https://www.
 
 | Task | Requirements |
 | --- | --- |
-| Find public documents and check editions | Web access in Codex. [Exa](pdf-finder/references/exa.md) is optional for broader or multilingual searches. |
-| Manage your [local catalog](pdf-finder/references/library.md) or [locate a text in a BDRC volume](pdf-finder/references/bdrc.md) | Python 3.9 or later. |
+| Find public documents and check editions | Web access in Codex. [Exa](pdf-finder/references/en/exa.md) is optional for broader or multilingual searches. |
+| Manage your [local catalog](pdf-finder/references/en/library.md) or [locate a text in a BDRC volume](pdf-finder/references/en/bdrc.md) | Python 3.9 or later. |
 | Use the bundled scripts to inspect PDFs, search local text, export scans, or run Tibetan OCR | Install [PyMuPDF](https://pypi.org/project/PyMuPDF/) in your virtual environment with `python -m pip install pymupdf`. |
 
 Local Windows tests used Python 3.14 and [PyMuPDF 2.1](https://pypi.org/project/PyMuPDF/2.1/), which requires Python 3.11 or later. On macOS and Linux, replace `py -3` in the examples with the appropriate `python3` command. Use OCR to locate passages and check quotations against the scans.
@@ -69,7 +77,7 @@ Save stable, public landing pages. The catalog rejects common token and signatur
 
 ## Documentation and testing
 
-The detailed guides are in Chinese. [Skill instructions](pdf-finder/SKILL.md) · [General search](pdf-finder/references/general-pdf.md) · [Tibetan Buddhist texts](pdf-finder/references/dharma.md) · [Interactive demo](docs/通用PDF检索设计方案.html) (download and open in a browser) · [Live search scenarios](tests/search-cases.md)
+[General search](pdf-finder/references/en/general-pdf.md) · [Tibetan Buddhist texts](pdf-finder/references/en/dharma.md) · [Source directory](pdf-finder/references/en/sources.md) · [Interactive demo](docs/demo.en.html) (download and open in a browser) · [Live search scenarios](tests/search-cases.en.md)
 
 Run `python -m unittest discover -s tests -v` from the repository root. PDF-dependent tests are skipped if PyMuPDF is missing. Run `python tools/package.py dist` to build both archives. Update `RELEASE_FILES` in the packaging script when adding files to the distribution.
 
