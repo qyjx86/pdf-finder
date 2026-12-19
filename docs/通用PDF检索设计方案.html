@@ -94,16 +94,16 @@ section{padding:12px 0}tr,.step,article,details{break-inside:avoid}h2,h3{break-a
 </svg></header>
 <section id="try">
 <h2><span class="index">01</span>想找什么资料？</h2>
-<p class="small">选一个例子或填入你的线索，复制指令到能联网的 Codex 对话中。此页只在本机生成文字，不会发送内容或执行搜索。</p>
+<p class="small">填写线索后复制到 Codex。选项默认沿用原话。此页在本机生成指令。</p>
 <div class="split">
 <form onsubmit="return false">
 <label for="q">线索与要求</label>
 <textarea id="q" rows="3" placeholder="可填主题、书名、编号、原句，书单可分行输入">我会一点 Python，想学音频处理和合成。请找两份有动手练习的英文入门资料。</textarea>
 <div class="choices">
 <label>检索方式<select id="mode">
-<option value="topic">按主题选资料</option><option value="known">找指定文献</option><option value="quote">从片段反查</option><option value="part">找章节与附件</option><option value="version">比较版本</option><option value="batch">逐条查清单</option>
+<option value="">按我的描述</option><option value="topic">按主题选资料</option><option value="known">找指定文献</option><option value="quote">从片段反查</option><option value="part">找章节与附件</option><option value="version">比较版本</option><option value="batch">逐条查清单</option>
 </select></label>
-<label>获取要求<select id="format"><option>优先公开 PDF</option><option>只要免费完整 PDF</option><option>可接受其他阅读格式</option></select></label></div>
+<label>获取要求<select id="format"><option value="">按我的描述</option><option value="prefer">优先公开 PDF</option><option value="strict">只要免费完整 PDF</option><option value="other">可接受其他阅读格式</option></select></label></div>
 <div class="examples flex"><span class="small">代入示例</span>
 <button type="button">音频入门</button><button type="button">技术手册</button><button type="button">代码片段</button><button type="button">报告附表</button><button type="button">论文版本</button><button type="button">混合书单</button></div>
 </form>
@@ -118,14 +118,14 @@ section{padding:12px 0}tr,.step,article,details{break-inside:avoid}h2,h3{break-a
 <table><thead><tr><th>资料</th><th>从哪里开始</th><th>如何排除相似结果</th></tr></thead><tbody>
 <tr><td>书籍与教材</td><td>出版社、作者、图书馆、开放书库</td><td>比对作者、译者、卷册、版次和对应格式的 ISBN，识别样章。</td></tr>
 <tr><td>讲义与习题</td><td>院系、教师主页、开放课程</td><td>核课程号、学期、课次，区分课件、作业、答案与整套教材。</td></tr>
-<tr><td>论文与学位文献</td><td>期刊、会议、学校机构库、预印本库</td><td>查 DOI、作者与发表记录，区分预印本、接受稿和发表版。</td></tr>
+<tr><td>论文原文</td><td>期刊、会议、学校机构库、预印本库</td><td>查题名、DOI 与发表记录，区分预印本、接受稿和发表版。</td></tr>
 <tr><td>说明书与技术文档</td><td>厂商下载页、历史版本、产品支持站</td><td>查型号后缀、语言、地区和版本，识别更新补充件。</td></tr>
 <tr><td>年报与白皮书</td><td>发布机构、交易所、统计部门</td><td>分清报告期与发布日期，核期次、主体、正文和摘要。</td></tr>
 <tr><td>标准、政策与表格</td><td>标准发布机构、公报、主管部门附件</td><td>保留编号年份，查辖区、生效与替代记录、附件序号。</td></tr>
 <tr><td>报刊与历史档案</td><td>期刊目录、数字馆藏、地方档案馆</td><td>查年卷期、档号、缺卷，区分扫描图号与印刷页。</td></tr>
 <tr><td>图录、乐谱等</td><td>馆方、策展人、创作者及收藏机构</td><td>查展次、编者、作品号或编制，标明总谱或分谱。</td></tr>
 </tbody></table>
-<p class="small">藏传佛教仪轨、祈请文按传承、译师和藏题查证，保留 BDRC 书影、藏文 OCR 与个人法本索引。研究这些文本的论文单列，普通 PDF 不自动写入法本库。</p>
+<p class="small">藏传佛教仪轨、祈请文按传承、译师和藏题查证。可以查 BDRC 书影、使用藏文 OCR 或检索个人法本索引。按题名或 DOI 查论文原文时，可以指定正式发表版。</p>
 </section>
 <section id="flow"><h2><span class="index">03</span>怎么判断找对了</h2>
 <p>每个结果至少能回答三个问题。它符合要求吗？原件能读到哪里？我点哪个链接可以获取？</p>
@@ -152,9 +152,9 @@ section{padding:12px 0}tr,.step,article,details{break-inside:avoid}h2,h3{break-a
 <div class="flex"><a href="https://www.cnnic.net.cn/n4/2025/0117/c208-11228.html">发布新闻稿</a><a href="https://www.cnnic.net.cn/NMediaFile/2025/0117/MAIN1737100758200NNZ5AVJ3C1.pdf">同站可读 PDF</a></div></article>
 </div></section>
 <section id="plan"><h2><span class="index">05</span>实施与验收</h2>
-<p>在联网对话中用 <code>$pdf-finder</code> 查找原文。遇到主题检索、引句反查或冷门译本时，可用已连接的 Exa 补搜，再打开原件核对。没有 Exa 时，使用内置搜索和专业库。<a href="https://github.com/qyjx86/pdf-finder/releases/latest">获取 Skill 安装包</a></p>
+<p>在联网对话中用 <code>$pdf-finder</code> 查找原文。首轮有缺项时，可用已连接的 Exa 补搜，再打开原件核对。没有 Exa 时，使用内置搜索和专业库。<a href="https://github.com/qyjx86/pdf-finder/releases/latest">获取 Skill 安装包</a></p>
 <details open><summary>Skill 的文件结构</summary>
-<ul><li><code>SKILL.md</code> 先判断用户要找哪类资料。普通书籍及佛学研究论文走通用流程，法本与文集书影走专门流程。混合清单逐项处理。</li>
+<ul><li><code>SKILL.md</code> 先确定用户要找的文件和条件，再按资料类型查证。混合清单逐项处理。研究现状和论文推荐可在普通对话中直接提问。</li>
 <li><code>references/general-pdf.md</code> 定义六种查法、八类来源与交付条件。<code>references/dharma.md</code> 保留原有法本规则，按需读取。</li>
 <li>在新对话用 <code>$pdf-finder</code> 可明确调用检索流程。自然语言请求由 Codex 按任务选择 Skill。</li></ul></details>
 <details><summary>可复用的验收问题</summary>
@@ -164,7 +164,7 @@ section{padding:12px 0}tr,.step,article,details{break-inside:avoid}h2,h3{break-a
 <li>“逐条查这份书单。”逐项保留重复、未找到和访问受限的记录，成功数可回查。混入法本时保留传承和译师。</li>
 <li>“找中文版完整手册。”拒绝用同系列其他型号、固件补充件或登录页冒充。用户未要求保存时不写入资料库。</li>
 <li>在新对话里分别试自然语言和显式调用，记录是否加载，以及是否命中正确文件。另测“总结这份本地 PDF”，确认不会多余地联网搜书。</li></ul></details>
-<details><summary>后续扩展的优先顺序</summary><p>先按实际失败样本补来源和检索规则。如果重复发生批量链接失效，再考虑加入格式与页数检查脚本。若有长期收藏需求，再设计独立的普通文献索引，保留原法本库的数据与检索方式。</p></details>
+<details><summary>收藏与查找本地文献</summary><p>需要收藏时，普通文献可登记到独立的文献索引，法本继续使用原索引。关联本地 PDF 后可查引句。合订本按篇登记核过的 PDF 起止页。</p></details>
 </section>
 <footer class="small">通用 PDF 检索　·　可离线浏览　·　示例链接需联网打开</footer>
 </main>
@@ -179,7 +179,11 @@ part:'从母书、期刊或公告目录找到目标部分，注明所属版本�
 version:'分开列出各版的依据和差异，合并同版重复入口。说明尚未核实的版本。',
 batch:'按输入顺序逐条查找，重复项注明对应编号，保留未查到或访问受限的项目，法本单独核对传承和译本。'
 };
-const formats=['优先给公开 PDF，缺少时列出可用的替代入口。','只把已核实的免费完整 PDF 计入结果。找不到时说明缺口。','也可给在线正文、EPUB 或借阅入口，标明实际格式和访问条件。'];
+const formats={
+ prefer:'优先给公开 PDF。找不到时可给满足原要求的同版在线正文或书影。',
+ strict:'只把符合全部条件且已核实的免费完整 PDF 计入结果。',
+ other:'原要求允许时也可给在线正文、EPUB 或借阅入口，标明实际格式和访问条件。'
+};
 const demos=[
 ['topic',q.value],['known','尼康 Z 6II 简体中文参考手册，中国大陆版，要求完整手册。'],
 ['quote','只记得代码 thinkdsp.Chirp(start=220, end=880)，请找到它在原书中的位置。'],
@@ -192,13 +196,15 @@ function render(){
  generation++;
  const input=q.value.trim();
  copy.disabled=!input;
- promptBox.value=input?['请用 $pdf-finder 联网检索。',input,modes[mode.value],formats[format.selectedIndex],'附原站链接、版本依据和实际核对范围，无需保存文件。'].join('\n'):'';
+ const options=[modes[mode.value],formats[format.value]].filter(Boolean);
+ const notes=options.length?['下列选项以我上面的原话为准。',...options]:[];
+ promptBox.value=input?['请用 $pdf-finder。',input,...notes].join('\n'):'';
  statusBox.textContent=input?'':'请先填写线索';
  promptBox.style.height='auto';
  promptBox.style.height=Math.min(370,promptBox.scrollHeight+6)+'px';
 }
 document.querySelectorAll('.examples button').forEach((btn,i)=>btn.addEventListener('click',()=>{
- mode.value=demos[i][0];q.value=demos[i][1];format.selectedIndex=0;render();
+ mode.value=demos[i][0];q.value=demos[i][1];render();
 }));
 q.addEventListener('input',render);
 [mode,format].forEach(e=>e.addEventListener('change',render));
