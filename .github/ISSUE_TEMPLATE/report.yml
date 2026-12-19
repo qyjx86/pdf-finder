@@ -1,0 +1,33 @@
+name: "使用反馈 / Report a problem"
+description: "安装、检索或文件核验问题 / Installation, search, or verification"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此处公开可见。请用公开示例，隐去个人路径、私人书目、带签名的链接和受限法本内容。请勿上传完整对话或书库。
+        This report is public. Use a public example. Omit personal paths, private titles, signed links and restricted texts. Keep chat logs and catalogs private.
+  - type: dropdown
+    id: category
+    attributes:
+      label: "问题类型 / Category"
+      options:
+        - "安装或调用 / Installation or activation"
+        - "漏查 / Missing document"
+        - "版本或完整性 / Edition or coverage"
+        - "收藏或文件检查 / Catalog or file checks"
+        - "其他 / Other"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "如何复现 / Steps or a public example"
+      description: "可注明系统、Skill 版本和是否启用了 Exa。 / Include the OS, skill version and Exa status if relevant."
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "预期与实际结果 / Expected and actual results"
+    validations:
+      required: true

@@ -11,6 +11,8 @@ Find PDFs, ebooks, and Tibetan Buddhist texts in Codex. **PDF Finder follows sea
 
 Start with a title, topic, screenshot, quotation, model number, DOI, or reading list. If only a preview, web edition, or library loan is available, the result explains the limitation. You can ask for a specific paper in PDF form. Use a regular chat for paper recommendations and literature reviews.
 
+Coverage depends on available search services and source access. Some documents may be unavailable. For Buddhist texts with explicit distribution restrictions, the skill provides public catalog records and official access instructions only.
+
 ## Quick start
 
 1. Download **`pdf-finder.zip`** from the [latest release](https://github.com/qyjx86/pdf-finder/releases/latest) and unzip it. Choose `dharma-finder.zip` only if you already use the older `$dharma-finder` command and want to keep it. Install one package.
@@ -61,7 +63,9 @@ Ask to “search only my collection” to restrict the scripts to local catalogs
 
 PDF Finder adds a record only when you ask it to. Catalogs store titles, sources, local paths, and verified page ranges under `Documents/Codex` in your home directory. Both commands use `pdf-library.sqlite3` for general documents and `dharma-library.sqlite3` for Buddhist texts. To clear a catalog, back up and remove its database file. PDFs are stored separately.
 
-Use a stable, public landing page when saving a source. The catalog retains URL parameters, so avoid saving signed download links or links with temporary tokens. Remove private titles, local paths, and access credentials before posting an issue.
+Save stable, public landing pages. The catalog rejects common token and signature parameters and hides matching links in older results. These checks cannot identify every private URL and leave existing databases intact. Remove private titles, local paths, and access credentials before posting an issue.
+
+[Report an installation issue, a missed document, or a wrong edition](https://github.com/qyjx86/pdf-finder/issues/new/choose). Use a public example and describe what you expected and what happened.
 
 ## Documentation and testing
 

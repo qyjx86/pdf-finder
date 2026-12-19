@@ -40,8 +40,53 @@ class CatalogTests(unittest.TestCase):
     def setUp(self):
         temporary = TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
-        self.folder = Path(temporary.name)
+        self.folder = Path(temporary.name).resolve()
         self.catalog = self.folder / "library.sqlite3"
+
+    def test_private_links_rejected_without_echo_or_write(self):
+        for suffix in ("?token=sample-only", "?X-Amz-Signature=sample-only",
+                       "#access_token=sample-only", "?auth%4Bey=sample-only",
+                       "?next=https%3A%2F%2Fexample.org%2F%3Fsig%3Dsample-only",
+                       "?key=sample-only", "#/download?api_key=sample-only"):
+            with self.subTest(suffix=suffix):
+                url = "https://example.org/book" + suffix
+                with self.assertRaisesRegex(ValueError, "stable public"):
+                    library.add_entry(self.catalog, record("Book", source=url))
+                self.assertFalse(self.catalog.exists())
+        for url in ("https://example.org/?token=sample-only", "https://user:sample-only@example.org"):
+            result = subprocess.run(
+                [sys.executable, "-B", str(SCRIPTS / "library.py"), "--catalog", str(self.catalog),
+                 "add", "--title", "Book", "--source", url], capture_output=True, timeout=15)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertNotIn(b"sample-only", result.stdout + result.stderr)
+            self.assertFalse(self.catalog.exists())
+
+    def test_public_source_parameters_preserved_on_failed_update(self):
+        url = "https://example.org/entry?id=00083&lang=zh#page=36"
+        saved = library.add_entry(self.catalog, record("Book", source=url))
+        self.assertEqual(saved["source"], url)
+        before = self.catalog.read_bytes()
+        with self.assertRaises(ValueError):
+            library.add_entry(self.catalog, record("", source=url + "&sig=example"), saved["id"])
+        self.assertEqual(before, self.catalog.read_bytes())
+
+    def test_private_legacy_source_hidden_until_replaced(self):
+        old = record("Book", source="https://example.org/book?access_token=sample-only")
+        with closing(sqlite3.connect(self.catalog)) as db, db:
+            db.execute(library.SCHEMA)
+            db.execute("INSERT INTO editions (identity, metadata, search_text) VALUES (?, ?, ?)",
+                       ("legacy", json.dumps(old), "book"))
+        before = self.catalog.read_bytes()
+        hit, = library.search_entries(self.catalog, "Book")
+        self.assertEqual(hit["source"], "")
+        self.assertTrue(hit["source_hidden"])
+        self.assertNotIn("sample-only", json.dumps(hit))
+        with self.assertRaisesRegex(ValueError, "stable public"):
+            library.add_entry(self.catalog, record("", author="A"), hit["id"])
+        self.assertEqual(before, self.catalog.read_bytes())
+        new = library.add_entry(self.catalog, record("", source="https://example.org/book"), hit["id"])
+        self.assertEqual(new["source"], "https://example.org/book")
+        self.assertNotIn("source_hidden", new)
 
     def test_shared_url_and_conflicting_translations(self):
         url = "https://example.org/books"
@@ -427,6 +472,9 @@ class PackagingTests(unittest.TestCase):
 
             first, second = root / "first", root / "second"
             build(first)
+            for filename in ("pdf-finder/SKILL.md", "pdf-finder/references/dharma.md"):
+                doc = root / filename
+                doc.write_bytes(doc.read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
             build(second)
             for name in ("pdf-finder", "dharma-finder"):
                 archive = first / f"{name}.zip"
@@ -436,5 +484,5 @@ class PackagingTests(unittest.TestCase):
                     self.assertIn(f"{name}/SKILL.md", names)
                     self.assertIn(f"{name}/assets/tessdata/LICENSE", names)
                     for member in ("LICENSE", "NOTICE"):
-                        self.assertEqual(bundle.read(f"{name}/{member}"), (project / member).read_bytes())
+                        self.assertEqual(bundle.read(f"{name}/{member}"), (project / member).read_bytes().replace(b"\r\n", b"\n"))
                     self.assertFalse(any(n.endswith(("notes.md", "sample.sqlite3", "test.pdf")) for n in names))

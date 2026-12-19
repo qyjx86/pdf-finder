@@ -13,7 +13,7 @@ import re
 import sqlite3
 import sys
 import unicodedata
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from pdf_check import PDFCheckError, open_pdf
 
@@ -41,11 +41,37 @@ def compact(text):
                    if unicodedata.category(char)[0] in ("L", "M", "N"))
 
 
+# Check parameter names, not arbitrary substrings of document titles or paths.
+PRIVATE_PARAMETERS = {
+    "token", "accesstoken", "refreshtoken", "idtoken", "authtoken", "downloadtoken",
+    "securitytoken", "sharetoken", "jwt", "bearer", "apikeyid", "privatekey", "auth", "authorization", "authkey",
+    "password", "passwd", "secret", "clientsecret", "apikey", "accesskey", "key",
+    "session", "sessionid", "sid", "phpsessid", "jsessionid", "signature", "sig",
+    "xamzsignature", "xamzcredential", "xamzsecuritytoken", "awsaccesskeyid",
+    "xgoogsignature", "xgoogcredential", "googleaccessid", "keypairid",
+}
+SOURCE_ERROR = "Use a stable public HTTP(S) page without credentials, access tokens or signatures"
+
+
 def source_url(value):
-    url = urlsplit(value.strip())
-    if url.scheme not in ("https", "http") or not url.hostname or url.username is not None:
-        raise argparse.ArgumentTypeError("provide a public HTTP(S) source URL without credentials")
-    return value.strip()
+    value = value.strip()
+    try:
+        url = urlsplit(value)
+        valid = (url.scheme in ("https", "http") and url.hostname and url.username is None)
+    except ValueError:
+        valid = False
+    if not valid:
+        raise ValueError(SOURCE_ERROR)
+    # Include fragment parameters and encoded redirect targets. Never rewrite
+    # a signed link into an unverified URL by dropping part of it.
+    params = url.query + "#" + url.fragment
+    for _ in range(2):
+        params = unquote(params)
+    for pair in re.split(r"[?&#;]", params):
+        name, sep, _ = pair.partition("=")
+        if sep and compact(name) in PRIVATE_PARAMETERS:
+            raise ValueError(SOURCE_ERROR)
+    return value
 
 
 def normalized(text):
@@ -109,6 +135,12 @@ def plausible_match(previous, incoming):
 
 def result_row(row):
     info = json.loads(row["metadata"])
+    if info.get("source"):
+        try:
+            source_url(info["source"])
+        except ValueError:
+            info["source"] = ""
+            info["source_hidden"] = True
     info["id"] = row["id"]
     info["updated_at_utc"] = row["updated_at"]
     if info["file"]:
@@ -144,6 +176,9 @@ def pdf_digest(file):
 
 def add_entry(catalog, info, entry_id=None):
     info = dict(info)
+    if info["source"]:
+        info["source"] = source_url(info["source"])
+    supplied_source = info["source"]
     requested_pages = info.get("pdf_pages")
     supplied_file = info["file"]
     with closing(sqlite3.connect(catalog, timeout=10)) as db, db:
@@ -186,6 +221,9 @@ def add_entry(catalog, info, entry_id=None):
             names = [*previous["aliases"], *info["aliases"], previous["title"]]
             for field in FIELDS:
                 info[field] = info[field] or previous.get(field, "")
+            # Do not silently carry a sensitive legacy URL into an update.
+            if info["source"] and not supplied_source:
+                source_url(info["source"])
             info["aliases"] = list(dict.fromkeys(name for name in names if name != info["title"]))
             # Old page coordinates describe the previous file only.
             if "pdf_pages" not in info and previous.get("pdf_pages") and same_file(info["file"], previous["file"]):
@@ -442,9 +480,7 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     add = commands.add_parser("add", help="add or update a specific edition")
     for field in FIELDS:
-        add.add_argument(
-            f"--{field}", type=source_url if field == "source" else str
-        )
+        add.add_argument(f"--{field}")
     add.add_argument("--alias", action="append", default=[], help="alternate title; repeat as needed")
     add.add_argument("--id", type=int, help="update the verified record with this ID")
     add.add_argument("--pages", type=int, nargs=2, metavar=("FIRST", "LAST"),

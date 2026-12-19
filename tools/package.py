@@ -38,6 +38,8 @@ def package(output, name):
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"Expected a regular release file: {path}")
         data = path.read_bytes()
+        if path.suffix in (".md", ".yaml", ".py") or path.name in PROJECT_NOTICES:
+            data = data.replace(b"\r\n", b"\n")
         if name == "dharma-finder" and relative in ("SKILL.md", "agents/openai.yaml"):
             data = data.replace(b"name: pdf-finder", b"name: dharma-finder")
             data = data.replace(b"$pdf-finder", b"$dharma-finder")
